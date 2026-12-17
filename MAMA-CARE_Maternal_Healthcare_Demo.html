@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAMA-CARE | Your Partner in Safe Motherhood</title>
+  <!-- Load Tailwind CSS for clean, responsive mobile/tablet/desktop styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #7B1E3B;
+      --burgundy-dark: #5A132A;
+      --blush: #FCEBF0;
+      --blush-border: #F2CCD8;
+    }
+    * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { background-color: #FAF5F7; color: #2A1E22; }
+    .bg-burgundy { background-color: var(--burgundy); }
+    .bg-burgundy-dark { background-color: var(--burgundy-dark); }
+    .hover-bg-burgundy-dark:hover { background-color: var(--burgundy-dark); }
+    .text-burgundy { color: var(--burgundy); }
+    .text-burgundy-dark { color: var(--burgundy-dark); }
+    .bg-blush { background-color: var(--blush); }
+    .border-blush { border-color: var(--blush-border); }
+    @media print {
+      header, .no-print, .tab-bar { display: none !important; }
+      body { background: #fff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header -->
+  <header class="bg-burgundy text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-lg">M</div>
+        <div>
+          <div class="font-extrabold tracking-wide text-base sm:text-lg leading-tight">MAMA-CARE</div>
+          <div class="text-[11px] sm:text-xs text-white/85">Your Partner in Safe Motherhood</div>
+        </div>
+      </div>
+      <div id="headerActions" class="flex items-center gap-2 flex-wrap"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- ===================== WELCOME & LOGIN VIEW ===================== -->
+    <section id="authView" class="space-y-6">
+      <div class="rounded-2xl border border-blush bg-gradient-to-br from-white via-[#FFF7FA] to-[#FCEBF0] p-6 sm:p-10 text-center shadow-sm">
+        <div class="inline-block px-3 py-1 rounded-full bg-blush text-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Your Partner in Safe Motherhood
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-burgundy mb-2">MAMA-CARE</h1>
+        <p class="text-base sm:text-lg font-semibold text-burgundy-dark mb-6">
+          Empowering Mothers, Supporting Midwives
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="showLoginBox('midwife')" class="px-5 py-3 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark transition shadow-sm">
+            Midwife / Facility Staff Portal
+          </button>
+          <button onclick="showLoginBox('mother')" class="px-5 py-3 rounded-xl bg-white text-burgundy-dark border border-blush font-semibold text-sm hover:bg-blush transition shadow-sm">
+            Mother Portal
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Login Card -->
+        <div id="loginCard" class="bg-white border border-blush rounded-2xl p-6 shadow-sm">
+          <h2 id="loginTitle" class="text-xl font-bold text-burgundy-dark mb-1">Midwife / Facility Staff Login</h2>
+          <p id="loginSub" class="text-xs text-[#6F5B62] mb-4">Sign in with your verified facility credentials.</p>
+
+          <form onsubmit="handleLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-dark mb-1">Email Address</label>
+              <input id="loginEmail" type="email" required placeholder="name@example.com"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFC4CD] text-sm focus:outline-none focus:ring-2 focus:ring-[#F2CCD8]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-dark mb-1">Password</label>
+              <input id="loginPass" type="password" required placeholder="••••••••"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFC4CD] text-sm focus:outline-none focus:ring-2 focus:ring-[#F2CCD8]" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark transition mt-2">
+              Sign In
+            </button>
+          </form>
+
+          <div id="midwifeInviteToggle" class="mt-4 text-xs text-[#6F5B62]">
+            Have a Facility Administrator invite code?
+            <button type="button" onclick="toggleInviteReg(true)" class="text-burgundy font-bold underline ml-1">
+              Register with PRC License
+            </button>
+          </div>
+
+          <!-- Built-In Demo Quick-Fill Buttons -->
+          <div class="mt-5 p-3.5 rounded-xl bg-blush border border-blush space-y-2">
+            <div class="text-xs font-bold text-burgundy-dark">Quick-Fill Demo Accounts</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="fillDemo('admin@mamacare.local','admin123','midwife')"
+                class="px-3 py-1.5 rounded-lg bg-white border border-blush text-xs font-semibold text-burgundy-dark hover:bg-[#f9dce6] transition">
+                Facility Admin
+              </button>
+              <button type="button" onclick="fillDemo('elena@mamacare.local','midwife123','midwife')"
+                class="px-3 py-1.5 rounded-lg bg-white border border-blush text-xs font-semibold text-burgundy-dark hover:bg-[#f9dce6] transition">
+                Staff Midwife
+              </button>
+              <button type="button" onclick="fillDemo('maria@mother.local','mother123','mother')"
+                class="px-3 py-1.5 rounded-lg bg-white border border-blush text-xs font-semibold text-burgundy-dark hover:bg-[#f9dce6] transition">
+                Mother #0001
+              </button>
+            </div>
+            <div class="text-[11px] text-[#6F5B62] pt-1">
+              Admin: <code>admin@mamacare.local</code> / <code>admin123</code><br/>
+              Midwife: <code>elena@mamacare.local</code> / <code>midwife123</code><br/>
+              Mother #0001: <code>maria@mother.local</code> / <code>mother123</code><br/>
+              Sample Invite Code: <code class="font-bold text-burgundy">MC-DEMO26</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invite-Only Midwife Registration Card -->
+        <div id="inviteRegCard" class="hidden bg-white border border-blush rounded-2xl p-6 shadow-sm">
+          <h2 class="text-xl font-bold text-burgundy-dark mb-1">Invite-Only Midwife Registration</h2>
+          <p class="text-xs text-[#6F5B62] mb-4">Only invited midwives from the Facility Administrator can register. PRC License is mandatory.</p>
+
+          <form onsubmit="handleInviteRegister(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-dark mb-1">Single-Use Invite Code *</label>
+              <input id="regCode" type="text" required placeholder="e.g., MC-DEMO26"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DFC4CD] text-sm uppercase" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-dark mb-1">Full Name (with Title) *</label>
+              <input id="regName" type="text" required placeholder="e.g., Ana Reyes, RM"
+                class="w-full px-3.5 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-burgundy-dark mb-1">Email *</label>
+                <input id="regEmail" type="email" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-burgundy-dark mb-1">Password *</label>
+                <input id="regPass" type="password" required minlength="6" class="w-full px-3.5 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-burgundy-dark mb-1">PRC License No. *</label>
+                <input id="regPrc" type="text" required placeholder="0065432" class="w-full px-3.5 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-burgundy-dark mb-1">PRC Expiration Date *</label>
+                <input id="regPrcExp" type="date" required class="w-full px-3.5 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-dark mb-1">Contact Number</label>
+              <input id="regPhone" type="text" placeholder="09XX-XXX-XXXX" class="w-full px-3.5 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark">Activate Account</button>
+              <button type="button" onclick="toggleInviteReg(false)" class="px-4 py-2.5 rounded-xl bg-blush text-burgundy-dark font-semibold text-sm">Back to Login</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Privacy & Feature Overview Card -->
+        <div class="bg-white border border-blush rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-burgundy-dark mb-3">Built-In Maternal Care &amp; Privacy Features</h3>
+            <ul class="space-y-2.5 text-sm text-[#4B3A40]">
+              <li class="flex gap-2"><span class="text-burgundy font-bold">✓</span><span><strong>Strict Mother Privacy Lock:</strong> Mothers only view their own record, pregnancy progress, daily vitamin checkboxes, teachings, and duty chat.</span></li>
+              <li class="flex gap-2"><span class="text-burgundy font-bold">✓</span><span><strong>Daily Supplement Alerts:</strong> Checking off a vitamin automatically notifies the Midwife Portal (e.g., <em>"Patient Cruz 0001 has taken her supplement"</em>).</span></li>
+              <li class="flex gap-2"><span class="text-burgundy font-bold">✓</span><span><strong>Midwife-Authored Health Teachings:</strong> Published directly by midwives on duty and displayed read-only to mothers.</span></li>
+              <li class="flex gap-2"><span class="text-burgundy font-bold">✓</span><span><strong>Complete Patient Charts:</strong> Sequential numbering (<code>#0001</code>+), permanent prenatal visit history, labor &amp; delivery, doctor's orders, vitals rotation, medications, EINC newborn care, and full audit log.</span></li>
+              <li class="flex gap-2"><span class="text-burgundy font-bold">✓</span><span><strong>Staff Lifecycle &amp; Handover:</strong> Invite-only PRC registration, printable shift turnover summaries, Resigned/Transferred status button, and transferrable Admin role.</span></li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-blush flex items-center justify-between text-xs text-[#6F5B62]">
+            <span>Storage key: <code>mamacare_v5_db</code></span>
+            <button type="button" onclick="openResetDemoModal()" class="text-burgundy underline font-semibold">Reset Demo Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MOTHER PORTAL ===================== -->
+    <section id="motherView" class="hidden space-y-5"></section>
+
+    <!-- ===================== MIDWIFE / ADMIN PORTAL ===================== -->
+    <section id="midwifeView" class="hidden space-y-5">
+      <!-- Staff Status & Shift Duty Bar -->
+      <div class="bg-white border border-blush rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 id="staffGreeting" class="text-xl font-bold text-burgundy-dark">Midwife Portal</h2>
+          <div id="staffMeta" class="text-xs sm:text-sm text-[#6F5B62] mt-0.5"></div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap no-print">
+          <label for="shiftSelect" class="text-xs font-bold text-burgundy-dark">Active Shift Duty:</label>
+          <select id="shiftSelect" onchange="changeShift(this.value)"
+            class="px-3 py-2 rounded-xl border border-[#DFC4CD] bg-blush/50 text-xs sm:text-sm font-semibold text-burgundy-dark">
+            <option value="Morning (6AM–2PM)">Morning (6AM–2PM)</option>
+            <option value="Afternoon (2PM–10PM)">Afternoon (2PM–10PM)</option>
+            <option value="Night (10PM–6AM)">Night (10PM–6AM)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 6 Portal Tabs (Patients is DEFAULT active on login) -->
+      <div class="tab-bar flex flex-wrap gap-2 border-b border-blush pb-3 no-print">
+        <button data-tab="patients" onclick="switchMidwifeTab('patients', this)"
+          class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-burgundy text-white">
+          Patients
+        </button>
+        <button data-tab="messages" onclick="switchMidwifeTab('messages', this)"
+          class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-blush text-burgundy-dark hover:bg-[#f6dce5] flex items-center gap-1.5">
+          <span>Mother Messages</span>
+          <span id="unreadMsgBadge" class="hidden px-2 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold">0</span>
+        </button>
+        <button data-tab="teachings" onclick="switchMidwifeTab('teachings', this)"
+          class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-blush text-burgundy-dark hover:bg-[#f6dce5] flex items-center gap-1.5">
+          <span>Health Teachings &amp; Alerts</span>
+          <span id="unreadNotifBadge" class="hidden px-2 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold">0</span>
+        </button>
+        <button data-tab="turnover" onclick="switchMidwifeTab('turnover', this)"
+          class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-blush text-burgundy-dark hover:bg-[#f6dce5]">
+          Shift Turnover / Handover
+        </button>
+        <button data-tab="reminders" onclick="switchMidwifeTab('reminders', this)"
+          class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-blush text-burgundy-dark hover:bg-[#f6dce5]">
+          Follow-Up Reminders
+        </button>
+        <button data-tab="staff" onclick="switchMidwifeTab('staff', this)"
+          class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm transition bg-blush text-burgundy-dark hover:bg-[#f6dce5]">
+          Staff &amp; Admin
+        </button>
+      </div>
+
+      <!-- Dynamic Midwife Content -->
+      <div id="midwifeContent"></div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal (No alert()/confirm() used anywhere) -->
+  <div id="modalBg" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modalBox" class="bg-white rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-blush"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-burgundy-dark text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium max-w-sm"></div>
+
+  <script>
+    /* =====================================================================
+       MAMA-CARE DATA STORE (v5 with Safe Merging & Fallback)
+       ===================================================================== */
+    const DB_KEY = 'mamacare_v5_db';
+
+    function defaultDB() {
+      return {
+        nextPatientNum: 2,
+        users: [
+          {
+            id: 'u-admin',
+            name: 'Clara Santos, RM',
+            email: 'admin@mamacare.local',
+            pass: 'admin123',
+            role: 'midwife',
+            isAdmin: true,
+            prc: '0048192',
+            prcExp: '2028-06-30',
+            phone: '0917-555-0101',
+            status: 'Active',
+            statusDate: '',
+            statusRemarks: '',
+            shift: 'Morning (6AM–2PM)'
+          },
+          {
+            id: 'u-midwife1',
+            name: 'Elena Cruz, RM',
+            email: 'elena@mamacare.local',
+            pass: 'midwife123',
+            role: 'midwife',
+            isAdmin: false,
+            prc: '0052931',
+            prcExp: '2027-11-15',
+            phone: '0918-555-0142',
+            status: 'Active',
+            statusDate: '',
+            statusRemarks: '',
+            shift: 'Afternoon (2PM–10PM)'
+          },
+          {
+            id: 'u-mother1',
+            name: 'Maria Dela Cruz',
+            email: 'maria@mother.local',
+            pass: 'mother123',
+            role: 'mother',
+            patientId: 'p-1'
+          }
+        ],
+        invites: [
+          {
+            code: 'MC-DEMO26',
+            email: 'newmidwife@facility.local',
+            createdBy: 'Clara Santos, RM',
+            createdAt: '2026-12-17 08:00',
+            used: false
+          }
+        ],
+        patients: [
+          {
+            id: 'p-1',
+            patientNo: '0001',
+            name: 'Maria Dela Cruz',
+            email: 'maria@mother.local',
+            dob: '1997-04-12',
+            age: 29,
+            civilStatus: 'Married',
+            phone: '0919-555-0199',
+            address: 'Purok 3, Lingion, Manolo Fortich, Bukidnon',
+            emergencyContact: 'Jose Dela Cruz (Husband) - 0919-555-0188',
+            bloodType: 'O+',
+            allergies: 'None known',
+            gravidaPara: 'G2P1',
+            lmp: '2026-05-01',
+            edd: '2027-02-05',
+            prenatalVisits: [
+              {
+                date: '2026-08-10',
+                aog: '14 wks',
+                weight: '56 kg',
+                bp: '110/70',
+                fh: '14 cm',
+                fht: '148 bpm',
+                notes: 'Initial prenatal checkup. Prenatal vitamins started.',
+                updatedBy: 'Elena Cruz, RM (PRC: 0052931)',
+                updatedAt: '2026-08-10 09:20'
+              },
+              {
+                date: '2026-11-15',
+                aog: '28 wks',
+                weight: '61 kg',
+                bp: '118/76',
+                fh: '27 cm',
+                fht: '144 bpm',
+                notes: 'Routine visit retained for observation. Normal fetal movement.',
+                updatedBy: 'Clara Santos, RM (PRC: 0048192)',
+                updatedAt: '2026-11-15 10:05'
+              }
+            ],
+            laborDelivery: [],
+            doctorsOrders: [
+              {
+                date: '2026-11-15 10:10',
+                doctor: 'Dr. R. Mendoza',
+                order: 'Continue Ferrous Sulfate + Folic Acid once daily. Repeat CBC at 32 weeks.',
+                status: 'Pending',
+                updatedBy: 'Clara Santos, RM (PRC: 0048192)',
+                updatedAt: '2026-11-15 10:12'
+              }
+            ],
+            vitalsRotation: [
+              {
+                time: '2026-11-15 10:00',
+                shift: 'Morning (6AM–2PM)',
+                bp: '118/76',
+                pr: '78',
+                rr: '18',
+                temp: '36.6°C',
+                fht: '144 bpm',
+                updatedBy: 'Clara Santos, RM (PRC: 0048192)'
+              }
+            ],
+            medications: [
+              {
+                time: '2026-11-15 10:15',
+                name: 'Ferrous Sulfate + Folic Acid',
+                dose: '60mg/400mcg',
+                route: 'PO',
+                notes: 'Advised to take with Vitamin C',
+                updatedBy: 'Clara Santos, RM (PRC: 0048192)'
+              }
+            ],
+            postpartumNewborn: [],
+            reminders: [
+              {
+                date: '2026-12-22',
+                purpose: '33-week Prenatal Follow-up & CBC Review',
+                status: 'Upcoming',
+                updatedBy: 'Clara Santos, RM (PRC: 0048192)'
+              }
+            ],
+            auditLog: [
+              { action: 'Patient record 0001 created', by: 'Clara Santos, RM (PRC: 0048192)', at: '2026-08-10 09:00' },
+              { action: 'Added prenatal visit (2026-11-15)', by: 'Clara Santos, RM (PRC: 0048192)', at: '2026-11-15 10:05' }
+            ]
+          }
+        ],
+        messages: [
+          {
+            id: 'msg-1',
+            patientId: 'p-1',
+            senderRole: 'mother',
+            senderName: 'Maria Dela Cruz',
+            text: 'Good afternoon! Is it okay to take my Ferrous Sulfate with calamansi juice after lunch?',
+            time: '2026-12-17 13:15',
+            readByMidwife: true
+          },
+          {
+            id: 'msg-2',
+            patientId: 'p-1',
+            senderRole: 'midwife',
+            senderName: 'Clara Santos, RM',
+            prc: '0048192',
+            shift: 'Morning (6AM–2PM)',
+            text: 'Yes Maria! Vitamin C from calamansi actually helps your body absorb iron better. Just avoid coffee or tea within 1 hour of taking it.',
+            time: '2026-12-17 13:28',
+            readByMidwife: true
+          }
+        ],
+        turnovers: [
+          {
+            id: 't-1',
+            date: '2026-12-17 14:00',
+            shiftFrom: 'Morning (6AM–2PM)',
+            outgoing: 'Clara Santos, RM (PRC: 0048192)',
+            incoming: 'Elena Cruz, RM (PRC: 0052931)',
+            summary: 'Patient #0001 (Maria Dela Cruz) has a pending CBC repeat order for her upcoming Dec 22 visit. No active laboring patients at handover.'
+          }
+        ],
+        healthTeachings: [
+          {
+            id: 'ht-1',
+            title: 'Iron & Folic Acid Nutrition Guide',
+            category: 'Nutrition',
+            target: 'All Trimesters',
+            details: 'Take your Ferrous Sulfate + Folic Acid with Vitamin C-rich fruits like calamansi or guava to boost absorption. Include malunggay, monggo, eggs, and dark leafy greens in daily meals. Avoid drinking coffee or tea right after taking iron.',
+            authorName: 'Clara Santos, RM',
+            prc: '0048192',
+            shift: 'Morning (6AM–2PM)',
+            createdAt: '2026-12-15 09:00'
+          },
+          {
+            id: 'ht-2',
+            title: 'Danger Signs in Pregnancy',
+            category: 'Danger Signs',
+            target: 'All Trimesters',
+            details: 'Come to the birthing facility immediately if you experience vaginal bleeding, severe headache, blurred vision, high fever, fluid leaking from the vagina, or noticeable decrease in your baby’s movements.',
+            authorName: 'Elena Cruz, RM',
+            prc: '0052931',
+            shift: 'Afternoon (2PM–10PM)',
+            createdAt: '2026-12-16 15:20'
+          },
+          {
+            id: 'ht-3',
+            title: 'Preparing Your Birth Bag & Newborn Care',
+            category: 'Newborn Care',
+            target: 'Third Trimester',
+            details: 'Prepare clean baby clothes, bonnet, diapers, blankets, mother’s sanitary pads, IDs, and prenatal booklet. After delivery, we support Unang Yakap (EINC): skin-to-skin contact and exclusive breastfeeding within the first hour.',
+            authorName: 'Clara Santos, RM',
+            prc: '0048192',
+            shift: 'Morning (6AM–2PM)',
+            createdAt: '2026-12-17 08:30'
+          }
+        ],
+        vitaminLogs: [],
+        notifications: []
+      };
+    }
+
+    function loadDB() {
+      const def = defaultDB();
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return def;
+
+        return {
+          nextPatientNum: typeof parsed.nextPatientNum === 'number' ? parsed.nextPatientNum : def.nextPatientNum,
+          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : def.users,
+          invites: Array.isArray(parsed.invites) ? parsed.invites : def.invites,
+          patients: Array.isArray(parsed.patients) && parsed.patients.length ? parsed.patients : def.patients,
+          messages: Array.isArray(parsed.messages) ? parsed.messages : def.messages,
+          turnovers: Array.isArray(parsed.turnovers) ? parsed.turnovers : def.turnovers,
+          healthTeachings: Array.isArray(parsed.healthTeachings) ? parsed.healthTeachings : def.healthTeachings,
+          vitaminLogs: Array.isArray(parsed.vitaminLogs) ? parsed.vitaminLogs : def.vitaminLogs,
+          notifications: Array.isArray(parsed.notifications) ? parsed.notifications : def.notifications
+        };
+      } catch {
+        return def;
+      }
+    }
+
+    let db = loadDB();
+    let currentUser = null;
+    let selectedPatientId = null;
+    let currentMidwifeTab = 'patients';
+    let patientSearchQuery = '';
+    let selectedChatPatientId = null;
+    let previewWeek = null;
+    let motherTeachingTab = 'teach';
+    let notifFilter = 'all';
+
+    /* =====================================================================
+       UTILITIES
+       ===================================================================== */
+    function saveDB() {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(db));
+      } catch (err) {
+        toast('Unable to save changes to browser storage.');
+      }
+    }
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function nowStr() {
+      const d = new Date();
+      return d.toISOString().slice(0, 16).replace('T', ' ');
+    }
+    function pad4(n) { return String(n).padStart(4, '0'); }
+    function staffStamp(u = currentUser) { return `${u.name} (PRC: ${u.prc})`; }
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalBg').classList.remove('hidden');
+    }
+    function closeModal() { document.getElementById('modalBg').classList.add('hidden'); }
+    function logAudit(patient, action) {
+      if (!Array.isArray(patient.auditLog)) patient.auditLog = [];
+      patient.auditLog.unshift({ action, by: staffStamp(), at: nowStr() });
+    }
+    function getLastName(fullName) {
+      if (!fullName) return 'Patient';
+      const parts = fullName.trim().split(/\s+/);
+      return parts[parts.length - 1];
+    }
+
+    function openResetDemoModal() {
+      openModal(`
+        <h3 class="text-lg font-bold text-burgundy-dark mb-2">Reset Demo Data?</h3>
+        <p class="text-sm text-[#6F5B62] mb-4">This clears saved changes and restores the original MAMA-CARE demo records (<code>mamacare_v5_db</code>).</p>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush text-burgundy-dark font-semibold text-sm">Cancel</button>
+          <button onclick="confirmResetDemo()" class="px-4 py-2 rounded-xl bg-red-700 text-white font-semibold text-sm">Reset Now</button>
+        </div>
+      `);
+    }
+    function confirmResetDemo() {
+      localStorage.removeItem(DB_KEY);
+      db = defaultDB();
+      currentUser = null;
+      selectedPatientId = null;
+      selectedChatPatientId = null;
+      closeModal();
+      renderApp();
+      toast('Demo data reset to defaults.');
+    }
+
+    /* =====================================================================
+       AUTH & NAVIGATION
+       ===================================================================== */
+    function showLoginBox(mode) {
+      toggleInviteReg(false);
+      document.getElementById('loginTitle').textContent =
+        mode === 'mother' ? 'Mother Portal Login' : 'Midwife / Facility Staff Login';
+      document.getElementById('loginSub').textContent =
+        mode === 'mother' ? 'View your private prenatal, labor, postpartum, and newborn progress.' : 'Sign in with your verified facility credentials.';
+      document.getElementById('midwifeInviteToggle').classList.toggle('hidden', mode === 'mother');
+    }
+
+    function toggleInviteReg(show) {
+      document.getElementById('loginCard').classList.toggle('hidden', show);
+      document.getElementById('inviteRegCard').classList.toggle('hidden', !show);
+    }
+
+    function fillDemo(email, pass, mode) {
+      showLoginBox(mode);
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('loginPass').value = pass;
+      toast(`Filled ${mode === 'mother' ? 'Mother' : 'Staff'} demo credentials. Click Sign In.`);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const user = db.users.find(u => u.email.toLowerCase() === email && u.pass === pass);
+      if (!user) return toast('Invalid email or password.');
+      if (user.role === 'midwife' && user.status !== 'Active') {
+        return toast(`Access denied: Account marked as ${user.status} (${user.statusDate || 'effective immediately'}).`);
+      }
+      currentUser = user;
+      selectedPatientId = null;
+      currentMidwifeTab = 'patients';
+      previewWeek = null;
+      renderApp();
+    }
+
+    function handleInviteRegister(e) {
+      e.preventDefault();
+      const code = document.getElementById('regCode').value.trim().toUpperCase();
+      const invite = db.invites.find(i => i.code === code && !i.used);
+      if (!invite) return toast('Invalid or already-used invite code.');
+
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      if (db.users.some(u => u.email.toLowerCase() === email)) {
+        return toast('That email is already registered.');
+      }
+
+      const newUser = {
+        id: 'u-' + Date.now(),
+        name: document.getElementById('regName').value.trim(),
+        email,
+        pass: document.getElementById('regPass').value,
+        role: 'midwife',
+        isAdmin: false,
+        prc: document.getElementById('regPrc').value.trim(),
+        prcExp: document.getElementById('regPrcExp').value,
+        phone: document.getElementById('regPhone').value.trim(),
+        status: 'Active',
+        statusDate: '',
+        statusRemarks: '',
+        shift: 'Morning (6AM–2PM)'
+      };
+      invite.used = true;
+      db.users.push(newUser);
+      saveDB();
+      currentUser = newUser;
+      currentMidwifeTab = 'patients';
+      toast('Account activated with PRC License!');
+      renderApp();
+    }
+
+    function logout() {
+      currentUser = null;
+      selectedPatientId = null;
+      renderApp();
+    }
+
+    function getUnreadMotherMessagesCount() {
+      return (db.messages || []).filter(m => m.senderRole === 'mother' && !m.readByMidwife).length;
+    }
+
+    function getUnreadNotificationsCount() {
+      return (db.notifications || []).filter(n => !n.read).length;
+    }
+
+    function updateUnreadBadge() {
+      const msgBadge = document.getElementById('unreadMsgBadge');
+      if (msgBadge) {
+        const c = getUnreadMotherMessagesCount();
+        msgBadge.textContent = c;
+        msgBadge.classList.toggle('hidden', c === 0);
+      }
+      const nBadge = document.getElementById('unreadNotifBadge');
+      const hBadge = document.getElementById('headerNotifBadge');
+      const nc = getUnreadNotificationsCount();
+      if (nBadge) {
+        nBadge.textContent = nc;
+        nBadge.classList.toggle('hidden', nc === 0);
+      }
+      if (hBadge) {
+        hBadge.textContent = nc;
+        hBadge.classList.toggle('hidden', nc === 0);
+      }
+    }
+
+    function renderApp() {
+      const ha = document.getElementById('headerActions');
+      document.getElementById('authView').classList.toggle('hidden', !!currentUser);
+      document.getElementById('motherView').classList.toggle('hidden', !currentUser || currentUser.role !== 'mother');
+      document.getElementById('midwifeView').classList.toggle('hidden', !currentUser || currentUser.role !== 'midwife');
+
+      if (!currentUser) {
+        ha.innerHTML = '';
+        return;
+      }
+
+      ha.innerHTML = `
+        ${currentUser.role === 'midwife' ? `
+          <button onclick="switchMidwifeTab('teachings')" title="View Notifications"
+            class="relative px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition flex items-center gap-1 text-xs font-semibold">
+            <span>🔔</span>
+            <span id="headerNotifBadge" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">0</span>
+          </button>
+        ` : ''}
+        <span class="text-xs sm:text-sm bg-white/15 px-3 py-1.5 rounded-full">
+          ${esc(currentUser.name)} ${currentUser.isAdmin ? '• Admin' : ''}
+        </span>
+        <button onclick="logout()"
+          class="text-xs sm:text-sm px-3.5 py-1.5 rounded-xl border border-white/60 hover:bg-white/15 font-semibold transition">
+          Logout
+        </button>
+      `;
+
+      if (currentUser.role === 'mother') {
+        renderMotherPortal();
+      } else {
+        document.getElementById('staffGreeting').textContent = `Welcome, ${currentUser.name}`;
+        document.getElementById('staffMeta').innerHTML =
+          `PRC License: <strong>${esc(currentUser.prc)}</strong> (Exp: ${esc(currentUser.prcExp)}) &nbsp;|&nbsp; ` +
+          (currentUser.isAdmin
+            ? `<span class="inline-block px-2 py-0.5 rounded-full bg-burgundy text-white text-[11px] font-bold">Facility Administrator</span>`
+            : `<span class="inline-block px-2 py-0.5 rounded-full bg-blush text-burgundy text-[11px] font-bold">Midwife</span>`);
+        document.getElementById('shiftSelect').value = currentUser.shift || 'Morning (6AM–2PM)';
+        updateTabActiveUI();
+        renderMidwifeTab();
+      }
+    }
+
+    function changeShift(val) {
+      currentUser.shift = val;
+      saveDB();
+      toast(`Active shift set to ${val}`);
+    }
+
+    /* =====================================================================
+       PREGNANCY TRACKER & DAILY SUPPLEMENTS HELPERS
+       ===================================================================== */
+    const DAILY_SUPPLEMENTS = [
+      { id: 'sup-iron', name: 'Ferrous Sulfate + Folic Acid', dose: '60mg / 400mcg', schedule: 'Once daily (best with Vitamin C)' },
+      { id: 'sup-cal', name: 'Calcium Carbonate', dose: '500mg', schedule: 'Once daily (after meal, separate from iron)' }
+    ];
+
+    function calcGestationalWeek(lmp) {
+      if (!lmp) return 28;
+      const start = new Date(lmp + 'T00:00:00');
+      const now = new Date();
+      const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+      return Math.max(1, Math.min(40, Math.floor(diffDays / 7) || 1));
+    }
+
+    function getBabyInfo(week) {
+      if (week <= 4) return { size: 'Poppy seed', len: '0.2 cm', milestone: 'Fertilization & implantation begin; neural tube starts forming.' };
+      if (week <= 8) return { size: 'Raspberry', len: '1.6 cm', milestone: 'Tiny heartbeat develops; arms and legs begin sprouting.' };
+      if (week <= 12) return { size: 'Plum', len: '5.4 cm', milestone: 'Major organs formed; baby begins gentle movements.' };
+      if (week <= 16) return { size: 'Avocado', len: '11.6 cm', milestone: 'Baby can hear muted sounds and makes facial expressions.' };
+      if (week <= 20) return { size: 'Banana', len: '16.4 cm', milestone: 'Halfway mark! Quickening (fetal kicks) often felt clearly.' };
+      if (week <= 24) return { size: 'Corn cob', len: '30 cm', milestone: 'Lungs continue developing; baby responds to voices.' };
+      if (week <= 28) return { size: 'Eggplant', len: '37.6 cm', milestone: 'Eyes open and close; regular sleep and wake cycles begin.' };
+      if (week <= 32) return { size: 'Squash', len: '42.4 cm', milestone: 'Bones harden (except skull); baby gains healthy fat.' };
+      if (week <= 36) return { size: 'Papaya', len: '47.4 cm', milestone: 'Baby moves into head-down position preparing for birth.' };
+      return { size: 'Watermelon', len: '50+ cm', milestone: 'Full term! Ready to meet the world safely.' };
+    }
+
+    function getTrimester(week) {
+      if (week <= 12) return { name: '1st Trimester', color: '#E07A97' };
+      if (week <= 27) return { name: '2nd Trimester', color: '#A9385A' };
+      return { name: '3rd Trimester', color: '#7B1E3B' };
+    }
+
+    function toggleVitaminIntake(patientId, supId, supName, checked) {
+      const p = db.patients.find(pt => pt.id === patientId);
+      if (!p) return;
+      if (!Array.isArray(db.vitaminLogs)) db.vitaminLogs = [];
+      if (!Array.isArray(db.notifications)) db.notifications = [];
+
+      const today = todayISO();
+      const existingIdx = db.vitaminLogs.findIndex(
+        l => l.patientId === patientId && l.supId === supId && l.date === today
+      );
+
+      if (checked) {
+        const ts = nowStr();
+        if (existingIdx === -1) {
+          db.vitaminLogs.unshift({
+            id: 'vl-' + Date.now(),
+            patientId,
+            patientNo: p.patientNo,
+            patientName: p.name,
+            supId,
+            supName,
+            date: today,
+            takenAt: ts
+          });
+        }
+        const lastName = getLastName(p.name);
+        const msg = `Patient ${lastName} ${p.patientNo} has taken her supplement`;
+        db.notifications.unshift({
+          id: 'notif-' + Date.now(),
+          type: 'vitamin',
+          patientId,
+          patientNo: p.patientNo,
+          patientName: p.name,
+          supName,
+          message: msg,
+          time: ts,
+          read: false
+        });
+        logAudit(p, `${msg} (${supName})`);
+        saveDB();
+        renderMotherPortal();
+        toast(`Saved! ${msg}`);
+      } else {
+        if (existingIdx !== -1) {
+          db.vitaminLogs.splice(existingIdx, 1);
+          saveDB();
+          renderMotherPortal();
+          toast(`${supName} unchecked for today.`);
+        }
+      }
+    }
+
+    /* =====================================================================
+       MOTHER PORTAL (PRIVACY LOCKED TO OWN PATIENT RECORD)
+       ===================================================================== */
+    function renderMotherPortal() {
+      const p = db.patients.find(pt => pt.id === currentUser.patientId);
+      const el = document.getElementById('motherView');
+      if (!p) {
+        el.innerHTML = `<div class="bg-white border border-blush rounded-2xl p-6 text-center">No patient record linked to your account yet. Please contact the facility midwife.</div>`;
+        return;
+      }
+
+      const actualWeek = calcGestationalWeek(p.lmp);
+      const activeWeek = previewWeek ?? actualWeek;
+      const baby = getBabyInfo(activeWeek);
+      const tri = getTrimester(activeWeek);
+      const pct = Math.round((activeWeek / 40) * 100);
+      const upcoming = (p.reminders || []).filter(r => r.status === 'Upcoming');
+      const chatMsgs = (db.messages || []).filter(m => m.patientId === p.id);
+
+      el.innerHTML = `
+        <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-burgundy-dark">My Maternal Progress — Patient #${esc(p.patientNo)}</h2>
+            <p class="text-xs sm:text-sm text-[#6F5B62]">Privacy Lock Active: You can only access your own record, teachings, and chat with the midwife on duty.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full bg-blush text-burgundy text-xs font-bold">
+            Week ${actualWeek} • ${esc(getTrimester(actualWeek).name)}
+          </span>
+        </div>
+
+        ${upcoming.length ? `
+          <div class="bg-blush border-2 border-[#7B1E3B]/30 rounded-2xl p-5 shadow-sm">
+            <h3 class="text-base font-bold text-burgundy-dark mb-2">Upcoming Follow-Up Checkup Reminders</h3>
+            <div class="space-y-1.5 text-sm">
+              ${upcoming.map(r => `
+                <div class="flex flex-wrap items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-blush">
+                  <span class="font-bold text-burgundy">${esc(r.date)}</span>
+                  <span>— ${esc(r.purpose)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Daily Vitamin & Supplement Reminder with Checkboxes -->
+        <div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-burgundy-dark">Daily Vitamin &amp; Supplement Reminder</h3>
+              <p class="text-xs text-[#6F5B62]">Date: <strong>${todayISO()}</strong> — Check the box once taken to automatically notify your midwife.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+              Daily Checklist
+            </span>
+          </div>
+          <div class="space-y-2.5">
+            ${DAILY_SUPPLEMENTS.map(sup => {
+              const log = (db.vitaminLogs || []).find(
+                l => l.patientId === p.id && l.supId === sup.id && l.date === todayISO()
+              );
+              const isTaken = !!log;
+              return `
+                <label class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border cursor-pointer transition ${isTaken ? 'bg-emerald-50/70 border-emerald-300' : 'bg-[#FAF5F7] border-blush hover:bg-blush'}">
+                  <div class="flex items-start gap-3">
+                    <input type="checkbox" ${isTaken ? 'checked' : ''}
+                      onchange="toggleVitaminIntake('${p.id}', '${sup.id}', '${esc(sup.name)}', this.checked)"
+                      class="mt-1 w-5 h-5 accent-emerald-700 rounded cursor-pointer" />
+                    <div>
+                      <div class="font-bold text-sm text-burgundy-dark">${esc(sup.name)} <span class="font-semibold text-xs text-[#6F5B62]">(${esc(sup.dose)})</span></div>
+                      <div class="text-xs text-[#6F5B62]">${esc(sup.schedule)}</div>
+                      <div class="text-[11px] font-semibold text-burgundy mt-0.5">I have taken my supplement today</div>
+                    </div>
+                  </div>
+                  ${isTaken ? `
+                    <div class="text-right">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-xs font-bold">✓ Taken</span>
+                      <div class="text-[11px] text-emerald-900 mt-0.5">${esc(log.takenAt)}</div>
+                    </div>
+                  ` : `
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">Pending</span>
+                  `}
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Weekly Pregnancy Progress Tracker -->
+        <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-bold text-burgundy-dark">Weekly Pregnancy Progress Tracker</h3>
+            ${activeWeek !== actualWeek
+              ? `<button onclick="previewWeek=null; renderMotherPortal();" class="text-xs font-bold text-burgundy underline">Reset to My Week (${actualWeek})</button>`
+              : `<span class="text-xs text-[#6F5B62]">Slide to preview weeks 1–40</span>`}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <div class="p-4 rounded-xl bg-blush text-center">
+              <div class="text-xs uppercase font-bold text-burgundy-dark">Baby Size Comparison</div>
+              <div class="text-2xl font-extrabold text-burgundy mt-1">${esc(baby.size)}</div>
+              <div class="text-xs text-[#6F5B62] mt-0.5">Approx. length: ${esc(baby.len)}</div>
+            </div>
+            <div class="md:col-span-2 space-y-3">
+              <div class="flex justify-between text-xs font-bold text-burgundy-dark">
+                <span>Week ${activeWeek} of 40</span>
+                <span>${esc(tri.name)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-blush overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${tri.color};"></div>
+              </div>
+              <input type="range" min="1" max="40" value="${activeWeek}"
+                oninput="previewWeek=Number(this.value); renderMotherPortal();"
+                class="w-full accent-[#7B1E3B] cursor-pointer" />
+              <p class="text-sm text-[#4B3A40]"><strong>Milestone:</strong> ${esc(baby.milestone)}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile & Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm text-sm space-y-1.5">
+            <h3 class="text-base font-bold text-burgundy-dark mb-2">My Profile</h3>
+            <div><strong>Full Name:</strong> ${esc(p.name)}</div>
+            <div><strong>Patient No.:</strong> #${esc(p.patientNo)}</div>
+            <div><strong>Complete Address:</strong> ${esc(p.address)}</div>
+            <div><strong>Blood Type:</strong> ${esc(p.bloodType)} &nbsp;|&nbsp; <strong>Gravida/Para:</strong> ${esc(p.gravidaPara)}</div>
+            <div><strong>LMP:</strong> ${esc(p.lmp)} &nbsp;|&nbsp; <strong>EDD:</strong> ${esc(p.edd)}</div>
+          </div>
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <h3 class="text-base font-bold text-burgundy-dark mb-3">My Care Summary</h3>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="bg-blush rounded-xl p-3"><div class="text-2xl font-extrabold text-burgundy">${p.prenatalVisits.length}</div><div class="text-xs font-semibold text-burgundy-dark">Prenatal Visits</div></div>
+              <div class="bg-blush rounded-xl p-3"><div class="text-2xl font-extrabold text-burgundy">${p.laborDelivery.length}</div><div class="text-xs font-semibold text-burgundy-dark">Labor &amp; Delivery</div></div>
+              <div class="bg-blush rounded-xl p-3"><div class="text-2xl font-extrabold text-burgundy">${p.postpartumNewborn.length}</div><div class="text-xs font-semibold text-burgundy-dark">Postpartum / Newborn</div></div>
+              <div class="bg-blush rounded-xl p-3"><div class="text-2xl font-extrabold text-burgundy">${upcoming.length}</div><div class="text-xs font-semibold text-burgundy-dark">Upcoming Checkups</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Midwife-Authored Health Teachings (Read-Only for Mother) -->
+        <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-bold text-burgundy-dark">Health Teachings — From Your Midwife</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-blush text-burgundy text-xs font-bold">Read-Only</span>
+          </div>
+          <div class="space-y-3">
+            ${(db.healthTeachings || []).map(ht => `
+              <div class="p-4 rounded-xl bg-[#FAF5F7] border border-blush text-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <div class="font-bold text-burgundy-dark text-base">${esc(ht.title)}</div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-blush text-burgundy text-[11px] font-bold">From Your Midwife</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white border border-blush text-burgundy-dark text-[11px] font-semibold">${esc(ht.category)}</span>
+                  </div>
+                </div>
+                <p class="text-[#2A1E22] mt-1">${esc(ht.details)}</p>
+                <div class="text-[11px] text-[#6F5B62] mt-2">
+                  Target: <strong>${esc(ht.target)}</strong> &nbsp;|&nbsp; By <strong>${esc(ht.authorName)}</strong> (PRC: ${esc(ht.prc)}) &nbsp;|&nbsp; ${esc(ht.createdAt)}
+                </div>
+              </div>
+            `).join('') || `<p class="text-sm text-[#6F5B62]">No health teachings published yet.</p>`}
+          </div>
+        </div>
+
+        <!-- Mother-to-Midwife Duty Chat Box -->
+        <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+          <h3 class="text-lg font-bold text-burgundy-dark mb-1">Chat with the Midwife on Duty</h3>
+          <p class="text-xs text-[#6F5B62] mb-3">Send questions directly to the Midwife Portal. Whoever is on duty will read and reply.</p>
+          <div class="max-h-72 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-[#FAF5F7] border border-blush mb-3">
+            ${chatMsgs.length ? chatMsgs.map(m => `
+              <div class="flex ${m.senderRole === 'mother' ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm ${m.senderRole === 'mother' ? 'bg-burgundy text-white' : 'bg-white border border-blush text-[#2A1E22]'}">
+                  <div>${esc(m.text)}</div>
+                  <div class="text-[10px] mt-1 opacity-80">
+                    ${m.senderRole === 'mother'
+                      ? `You • ${esc(m.time)}`
+                      : `${esc(m.senderName)} (PRC: ${esc(m.prc || '-')}) • ${esc(m.shift || '')} • ${esc(m.time)}`}
+                  </div>
+                </div>
+              </div>
+            `).join('') : `<p class="text-xs text-center text-[#6F5B62] py-6">No messages yet. Ask your midwife a question below.</p>`}
+          </div>
+          <form onsubmit="sendMotherMessage(event, '${p.id}')" class="flex gap-2">
+            <input id="motherChatInput" required placeholder="Type your message to the midwife on duty..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#DFC4CD] text-sm" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark">Send</button>
+          </form>
+        </div>
+
+        <!-- Own Prenatal History -->
+        <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+          <h3 class="text-lg font-bold text-burgundy-dark mb-3">My Prenatal Visit History</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="bg-blush text-burgundy-dark text-xs uppercase text-left">
+                  <th class="p-2.5">Date</th><th class="p-2.5">AOG</th><th class="p-2.5">Wt</th>
+                  <th class="p-2.5">BP</th><th class="p-2.5">FH</th><th class="p-2.5">FHT</th><th class="p-2.5">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${p.prenatalVisits.map(v => `
+                  <tr class="border-b border-blush">
+                    <td class="p-2.5 font-medium">${esc(v.date)}</td><td class="p-2.5">${esc(v.aog)}</td>
+                    <td class="p-2.5">${esc(v.weight)}</td><td class="p-2.5">${esc(v.bp)}</td>
+                    <td class="p-2.5">${esc(v.fh)}</td><td class="p-2.5">${esc(v.fht)}</td><td class="p-2.5">${esc(v.notes)}</td>
+                  </tr>
+                `).join('') || `<tr><td colspan="7" class="p-3 text-[#6F5B62]">No prenatal visits recorded yet.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Own Labor & Delivery + Postpartum/Newborn -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <h3 class="text-base font-bold text-burgundy-dark mb-2">Labor &amp; Delivery</h3>
+            ${p.laborDelivery.map(l => `
+              <div class="py-2 border-b border-blush text-sm">
+                <strong>${esc(l.date)}</strong> — ${esc(l.stage)}
+                <div class="text-[#4B3A40]">${esc(l.notes)}</div>
+              </div>
+            `).join('') || `<p class="text-sm text-[#6F5B62]">No labor/delivery entries yet.</p>`}
+          </div>
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <h3 class="text-base font-bold text-burgundy-dark mb-2">Postpartum &amp; Newborn Care</h3>
+            ${p.postpartumNewborn.map(n => `
+              <div class="py-2 border-b border-blush text-sm">
+                <strong>${esc(n.date)}</strong> — ${esc(n.type)}
+                <div class="text-[#4B3A40]">${esc(n.details)}</div>
+              </div>
+            `).join('') || `<p class="text-sm text-[#6F5B62]">No postpartum or newborn entries yet.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function sendMotherMessage(e, patientId) {
+      e.preventDefault();
+      const input = document.getElementById('motherChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      db.messages.push({
+        id: 'msg-' + Date.now(),
+        patientId,
+        senderRole: 'mother',
+        senderName: currentUser.name,
+        text,
+        time: nowStr(),
+        readByMidwife: false
+      });
+      saveDB();
+      input.value = '';
+      renderMotherPortal();
+      toast('Message sent to the midwife on duty!');
+    }
+
+    /* =====================================================================
+       MIDWIFE PORTAL TABS
+       ===================================================================== */
+    function updateTabActiveUI() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === currentMidwifeTab;
+        btn.classList.toggle('bg-burgundy', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-blush', !active);
+        btn.classList.toggle('text-burgundy-dark', !active);
+      });
+      updateUnreadBadge();
+    }
+
+    function switchMidwifeTab(tab) {
+      currentMidwifeTab = tab;
+      selectedPatientId = null;
+      updateTabActiveUI();
+      renderMidwifeTab();
+    }
+
+    function renderMidwifeTab() {
+      const c = document.getElementById('midwifeContent');
+      if (!c) return;
+      updateUnreadBadge();
+
+      if (currentMidwifeTab === 'patients') {
+        selectedPatientId ? renderPatientDetail(c) : renderPatientsList(c);
+      } else if (currentMidwifeTab === 'messages') {
+        renderMessagesTab(c);
+      } else if (currentMidwifeTab === 'teachings') {
+        renderTeachingsAndNotifsTab(c);
+      } else if (currentMidwifeTab === 'turnover') {
+        renderTurnoverTab(c);
+      } else if (currentMidwifeTab === 'reminders') {
+        renderRemindersTab(c);
+      } else if (currentMidwifeTab === 'staff') {
+        renderStaffTab(c);
+      }
+    }
+
+    /* ---- TAB 1: PATIENTS (DEFAULT) ---- */
+    function renderPatientsList(c) {
+      const q = patientSearchQuery.trim().toLowerCase();
+      const filtered = db.patients.filter(p =>
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.patientNo.toLowerCase().includes(q) ||
+        (p.address || '').toLowerCase().includes(q)
+      );
+
+      c.innerHTML = `
+        <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-burgundy-dark">Facility Patient Records</h3>
+              <p class="text-xs text-[#6F5B62]">Showing ${filtered.length} of ${db.patients.length} registered patient(s)</p>
+            </div>
+            <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+              <input type="search" value="${esc(patientSearchQuery)}"
+                oninput="patientSearchQuery=this.value; renderPatientsList(document.getElementById('midwifeContent'));"
+                placeholder="Search name, #, or address..."
+                class="flex-1 sm:w-56 px-3 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+              <button onclick="openNewPatientModal()" class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark whitespace-nowrap">
+                + Register New Patient
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="bg-blush text-burgundy-dark text-xs uppercase text-left">
+                  <th class="p-3">Patient No.</th>
+                  <th class="p-3">Full Name</th>
+                  <th class="p-3">Complete Address</th>
+                  <th class="p-3">G/P</th>
+                  <th class="p-3">EDD</th>
+                  <th class="p-3">Visits</th>
+                  <th class="p-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.length ? filtered.map(p => `
+                  <tr class="border-b border-blush hover:bg-[#FFF9FB] transition">
+                    <td class="p-3 font-extrabold text-burgundy">#${esc(p.patientNo)}</td>
+                    <td class="p-3">
+                      <div class="font-semibold">${esc(p.name)}</div>
+                      <div class="text-xs text-[#6F5B62]">${esc(p.phone || '-')}</div>
+                    </td>
+                    <td class="p-3 text-xs sm:text-sm">${esc(p.address)}</td>
+                    <td class="p-3">${esc(p.gravidaPara)}</td>
+                    <td class="p-3">${esc(p.edd || '-')}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-blush text-burgundy font-bold text-xs">${p.prenatalVisits.length}</span></td>
+                    <td class="p-3 text-right">
+                      <button onclick="openPatientChart('${p.id}')" class="px-3.5 py-1.5 rounded-xl bg-burgundy text-white font-semibold text-xs hover-bg-burgundy-dark">
+                        Open Chart
+                      </button>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="7" class="p-6 text-center text-[#6F5B62]">No matching patients found.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPatientChart(pid) {
+      selectedPatientId = pid;
+      renderMidwifeTab();
+    }
+
+    function openNewPatientModal() {
+      const nextNo = pad4(db.nextPatientNum);
+      openModal(`
+        <h3 class="text-lg font-bold text-burgundy-dark mb-3">Register New Patient (Auto No: #${nextNo})</h3>
+        <form onsubmit="saveNewPatient(event)" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-burgundy-dark mb-1">Full Name *</label>
+            <input id="npName" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-burgundy-dark mb-1">Email (optional — links Mother Portal login)</label>
+            <input id="npEmail" type="email" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">DOB</label><input id="npDob" type="date" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">Age</label><input id="npAge" type="number" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">Civil Status</label><input id="npCivil" value="Married" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">Contact Number</label><input id="npPhone" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-burgundy-dark mb-1">Complete Address *</label>
+            <input id="npAddr" required placeholder="Purok/Street, Barangay, City/Municipality, Province" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" />
+          </div>
+          <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">Emergency Contact</label><input id="npEmerg" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">Blood Type</label><input id="npBlood" placeholder="O+" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">G/P</label><input id="npGp" placeholder="G1P0" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">Allergies</label><input id="npAllergy" value="None" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">LMP</label><input id="npLmp" type="date" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold text-burgundy-dark mb-1">EDD</label><input id="npEdd" type="date" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush text-burgundy-dark font-semibold">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Save Patient #${nextNo}</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewPatient(e) {
+      e.preventDefault();
+      const pNo = pad4(db.nextPatientNum++);
+      const id = 'p-' + Date.now();
+      const email = document.getElementById('npEmail').value.trim().toLowerCase();
+      const p = {
+        id,
+        patientNo: pNo,
+        name: document.getElementById('npName').value.trim(),
+        email,
+        dob: document.getElementById('npDob').value,
+        age: document.getElementById('npAge').value,
+        civilStatus: document.getElementById('npCivil').value,
+        phone: document.getElementById('npPhone').value,
+        address: document.getElementById('npAddr').value.trim(),
+        emergencyContact: document.getElementById('npEmerg').value,
+        bloodType: document.getElementById('npBlood').value,
+        allergies: document.getElementById('npAllergy').value,
+        gravidaPara: document.getElementById('npGp').value,
+        lmp: document.getElementById('npLmp').value,
+        edd: document.getElementById('npEdd').value,
+        prenatalVisits: [],
+        laborDelivery: [],
+        doctorsOrders: [],
+        vitalsRotation: [],
+        medications: [],
+        postpartumNewborn: [],
+        reminders: [],
+        auditLog: [{ action: `Patient record ${pNo} created`, by: staffStamp(), at: nowStr() }]
+      };
+      db.patients.push(p);
+      if (email && !db.users.some(u => u.email.toLowerCase() === email)) {
+        db.users.push({ id: 'u-' + Date.now(), name: p.name, email, pass: 'mother123', role: 'mother', patientId: id });
+      }
+      saveDB();
+      closeModal();
+      toast(`Patient #${pNo} registered.`);
+      renderMidwifeTab();
+    }
+
+    function renderPatientDetail(c) {
+      const p = db.patients.find(pt => pt.id === selectedPatientId);
+      if (!p) { selectedPatientId = null; return renderPatientsList(c); }
+
+      c.innerHTML = `
+        <div class="space-y-5">
+          <div class="no-print">
+            <button onclick="selectedPatientId=null; renderMidwifeTab();" class="px-3.5 py-2 rounded-xl bg-blush text-burgundy-dark font-semibold text-xs hover:bg-[#f6dce5]">
+              ← Back to Patients
+            </button>
+          </div>
+
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm print-card">
+            <h2 class="text-xl font-bold text-burgundy-dark mb-3">Patient #${esc(p.patientNo)} — ${esc(p.name)}</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div><strong>Address:</strong> ${esc(p.address)}<br/><strong>Contact:</strong> ${esc(p.phone || '-')}<br/><strong>Emergency:</strong> ${esc(p.emergencyContact || '-')}</div>
+              <div><strong>DOB / Age:</strong> ${esc(p.dob || '-')} (${esc(p.age || '-')} y/o)<br/><strong>Civil Status:</strong> ${esc(p.civilStatus)}<br/><strong>Allergies:</strong> ${esc(p.allergies)}</div>
+              <div><strong>Blood Type:</strong> ${esc(p.bloodType)}<br/><strong>Gravida/Para:</strong> ${esc(p.gravidaPara)}<br/><strong>LMP:</strong> ${esc(p.lmp || '-')} | <strong>EDD:</strong> ${esc(p.edd || '-')}</div>
+            </div>
+          </div>
+
+          <!-- Prenatal Visit History -->
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+              <h3 class="text-base font-bold text-burgundy-dark">Prenatal Visit History (Permanently Retained)</h3>
+              <button onclick="openAddPrenatal('${p.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-burgundy text-white text-xs font-semibold">+ Add Visit</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead><tr class="bg-blush text-burgundy-dark text-xs uppercase text-left">
+                  <th class="p-2.5">Date</th><th class="p-2.5">AOG</th><th class="p-2.5">Wt</th><th class="p-2.5">BP</th>
+                  <th class="p-2.5">FH</th><th class="p-2.5">FHT</th><th class="p-2.5">Notes</th><th class="p-2.5">Recorded By</th>
+                </tr></thead>
+                <tbody>
+                  ${p.prenatalVisits.map(v => `
+                    <tr class="border-b border-blush">
+                      <td class="p-2.5 font-medium">${esc(v.date)}</td><td class="p-2.5">${esc(v.aog)}</td>
+                      <td class="p-2.5">${esc(v.weight)}</td><td class="p-2.5">${esc(v.bp)}</td>
+                      <td class="p-2.5">${esc(v.fh)}</td><td class="p-2.5">${esc(v.fht)}</td>
+                      <td class="p-2.5">${esc(v.notes)}</td>
+                      <td class="p-2.5 text-xs text-[#6F5B62]">${esc(v.updatedBy)}<br/>${esc(v.updatedAt)}</td>
+                    </tr>
+                  `).join('') || `<tr><td colspan="8" class="p-3 text-[#6F5B62]">No prenatal visits yet.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Labor & Delivery -->
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+              <h3 class="text-base font-bold text-burgundy-dark">Labor &amp; Delivery (Midwife Who Handled Delivery)</h3>
+              <button onclick="openAddLabor('${p.id}')" class="no-print px-3.5 py-1.5 rounded-xl bg-burgundy text-white text-xs font-semibold">+ Add Entry</button>
+            </div>
+            ${p.laborDelivery.map(l => `
+              <div class="py-2.5 border-b border-blush text-sm">
+                <strong>${esc(l.date)}</strong> — ${esc(l.stage)} &nbsp;|&nbsp; <strong>Handled By:</strong> ${esc(l.handledBy)}
+                <div>${esc(l.notes)}</div>
+                <div class="text-xs italic text-[#6F5B62] mt-0.5">Updated by ${esc(l.updatedBy)} on ${esc(l.updatedAt)}</div>
+              </div>
+            `).join('') || `<p class="text-sm text-[#6F5B62]">No labor/delivery entries yet.</p>`}
+          </div>
+
+          <!-- Doctor's Orders & Medications -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="text-base font-bold text-burgundy-dark">Doctor's Orders</h3>
+                <button onclick="openAddOrder('${p.id}')" class="no-print px-3 py-1.5 rounded-xl bg-burgundy text-white text-xs font-semibold">+ Add Order</button>
+              </div>
+              ${p.doctorsOrders.map((o, idx) => `
+                <div class="py-2.5 border-b border-blush text-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <strong>${esc(o.doctor)} <span class="font-normal text-xs text-[#6F5B62]">(${esc(o.date)})</span></strong>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${o.status==='Carried Out'?'bg-emerald-100 text-emerald-800':'bg-amber-100 text-amber-800'}">${esc(o.status)}</span>
+                  </div>
+                  <div class="mt-1">${esc(o.order)}</div>
+                  <div class="text-xs italic text-[#6F5B62] mt-0.5">Updated by ${esc(o.updatedBy)} on ${esc(o.updatedAt)}</div>
+                  ${o.status !== 'Carried Out' ? `<button onclick="carryOutOrder('${p.id}', ${idx})" class="no-print mt-1.5 px-2.5 py-1 rounded-lg bg-blush text-burgundy-dark text-xs font-semibold">Mark Carried Out</button>` : ''}
+                </div>
+              `).join('') || `<p class="text-sm text-[#6F5B62]">No doctor's orders.</p>`}
+            </div>
+
+            <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="text-base font-bold text-burgundy-dark">Medications Given</h3>
+                <button onclick="openAddMed('${p.id}')" class="no-print px-3 py-1.5 rounded-xl bg-burgundy text-white text-xs font-semibold">+ Log Med</button>
+              </div>
+              ${p.medications.map(m => `
+                <div class="py-2.5 border-b border-blush text-sm">
+                  <strong>${esc(m.name)}</strong> — ${esc(m.dose)} (${esc(m.route)}) <span class="text-xs text-[#6F5B62]">${esc(m.time)}</span>
+                  <div>${esc(m.notes)}</div>
+                  <div class="text-xs italic text-[#6F5B62] mt-0.5">Logged by ${esc(m.updatedBy)}</div>
+                </div>
+              `).join('') || `<p class="text-sm text-[#6F5B62]">No medications recorded.</p>`}
+            </div>
+          </div>
+
+          <!-- Vital Signs Rotation -->
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-base font-bold text-burgundy-dark">Vital Signs Rotation</h3>
+              <button onclick="openAddVitals('${p.id}')" class="no-print px-3 py-1.5 rounded-xl bg-burgundy text-white text-xs font-semibold">+ Log Vitals</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead><tr class="bg-blush text-burgundy-dark text-xs uppercase text-left">
+                  <th class="p-2.5">Time</th><th class="p-2.5">Shift</th><th class="p-2.5">BP</th><th class="p-2.5">PR</th>
+                  <th class="p-2.5">RR</th><th class="p-2.5">Temp</th><th class="p-2.5">FHT</th><th class="p-2.5">Logged By</th>
+                </tr></thead>
+                <tbody>
+                  ${p.vitalsRotation.map(v => `
+                    <tr class="border-b border-blush">
+                      <td class="p-2.5">${esc(v.time)}</td><td class="p-2.5 text-xs">${esc(v.shift)}</td>
+                      <td class="p-2.5">${esc(v.bp)}</td><td class="p-2.5">${esc(v.pr)}</td>
+                      <td class="p-2.5">${esc(v.rr)}</td><td class="p-2.5">${esc(v.temp)}</td>
+                      <td class="p-2.5">${esc(v.fht)}</td><td class="p-2.5 text-xs text-[#6F5B62]">${esc(v.updatedBy)}</td>
+                    </tr>
+                  `).join('') || `<tr><td colspan="8" class="p-3 text-[#6F5B62]">No vital signs logged yet.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Postpartum / Newborn & Reminders -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="text-base font-bold text-burgundy-dark">Postpartum &amp; Newborn Care (EINC)</h3>
+                <button onclick="openAddPP('${p.id}')" class="no-print px-3 py-1.5 rounded-xl bg-burgundy text-white text-xs font-semibold">+ Add Record</button>
+              </div>
+              ${p.postpartumNewborn.map(n => `
+                <div class="py-2 border-b border-blush text-sm">
+                  <strong>${esc(n.date)}</strong> — ${esc(n.type)}<div>${esc(n.details)}</div>
+                  <div class="text-xs italic text-[#6F5B62]">Updated by ${esc(n.updatedBy)}</div>
+                </div>
+              `).join('') || `<p class="text-sm text-[#6F5B62]">No postpartum/newborn entries yet.</p>`}
+            </div>
+            <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="text-base font-bold text-burgundy-dark">Follow-Up Checkup Reminders</h3>
+                <button onclick="openAddReminder('${p.id}')" class="no-print px-3 py-1.5 rounded-xl bg-burgundy text-white text-xs font-semibold">+ Add Reminder</button>
+              </div>
+              ${p.reminders.map(r => `
+                <div class="py-2 border-b border-blush text-sm">
+                  <strong>${esc(r.date)}</strong> — ${esc(r.purpose)}
+                  <span class="ml-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">${esc(r.status)}</span>
+                  <div class="text-xs italic text-[#6F5B62]">Added by ${esc(r.updatedBy)}</div>
+                </div>
+              `).join('') || `<p class="text-sm text-[#6F5B62]">No follow-up reminders.</p>`}
+            </div>
+          </div>
+
+          <!-- Expandable Audit Log -->
+          <details class="bg-white border border-blush rounded-2xl p-5 shadow-sm" open>
+            <summary class="text-base font-bold text-burgundy-dark cursor-pointer">Record Audit Log (Accountability Trail)</summary>
+            <div class="max-h-56 overflow-y-auto mt-3 space-y-1.5 text-xs">
+              ${p.auditLog.map(a => `
+                <div class="py-1.5 border-b border-blush">
+                  <strong>${esc(a.at)}</strong> — ${esc(a.action)} <span class="text-[#6F5B62]">by ${esc(a.by)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    /* ---- Chart Modals ---- */
+    function openAddPrenatal(pid) {
+      openModal(`<h3 class="text-lg font-bold text-burgundy-dark mb-3">Add Prenatal Visit (Permanently Retained)</h3>
+        <form onsubmit="savePrenatal(event,'${pid}')" class="space-y-3 text-sm">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold mb-1">Date</label><input id="pvDate" type="date" required value="${todayISO()}" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">AOG</label><input id="pvAog" required placeholder="32 wks" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <div><label class="block text-xs font-semibold mb-1">Wt</label><input id="pvWt" class="w-full px-2 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">BP</label><input id="pvBp" class="w-full px-2 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">FH</label><input id="pvFh" class="w-full px-2 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">FHT</label><input id="pvFht" class="w-full px-2 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div><label class="block text-xs font-semibold mb-1">Notes / Observation</label><textarea id="pvNotes" rows="3" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]"></textarea></div>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button><button class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Save Visit</button></div>
+        </form>`);
+    }
+    function savePrenatal(e, pid) {
+      e.preventDefault();
+      const p = db.patients.find(x => x.id === pid);
+      const dt = document.getElementById('pvDate').value;
+      p.prenatalVisits.push({
+        date: dt, aog: document.getElementById('pvAog').value, weight: document.getElementById('pvWt').value,
+        bp: document.getElementById('pvBp').value, fh: document.getElementById('pvFh').value, fht: document.getElementById('pvFht').value,
+        notes: document.getElementById('pvNotes').value, updatedBy: staffStamp(), updatedAt: nowStr()
+      });
+      logAudit(p, `Added prenatal visit (${dt})`);
+      saveDB(); closeModal(); renderMidwifeTab(); toast('Prenatal visit saved.');
+    }
+
+    function openAddLabor(pid) {
+      const opts = db.users.filter(u => u.role === 'midwife')
+        .map(u => `<option value="${esc(u.name)} (PRC: ${esc(u.prc)})">${esc(u.name)} (${esc(u.status)})</option>`).join('');
+      openModal(`<h3 class="text-lg font-bold text-burgundy-dark mb-3">Add Labor &amp; Delivery Record</h3>
+        <form onsubmit="saveLabor(event,'${pid}')" class="space-y-3 text-sm">
+          <div><label class="block text-xs font-semibold mb-1">Date &amp; Time</label><input id="ldDate" required value="${nowStr()}" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div><label class="block text-xs font-semibold mb-1">Stage / Event</label><input id="ldStage" required placeholder="Active Labor / Delivery / Placental" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div><label class="block text-xs font-semibold mb-1">Midwife Who Handled the Delivery</label><select id="ldHandled" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]">${opts}</select></div>
+          <div><label class="block text-xs font-semibold mb-1">Clinical Notes</label><textarea id="ldNotes" rows="3" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]"></textarea></div>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button><button class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Save Entry</button></div>
+        </form>`);
+    }
+    function saveLabor(e, pid) {
+      e.preventDefault();
+      const p = db.patients.find(x => x.id === pid);
+      const st = document.getElementById('ldStage').value;
+      p.laborDelivery.push({ date: document.getElementById('ldDate').value, stage: st, handledBy: document.getElementById('ldHandled').value, notes: document.getElementById('ldNotes').value, updatedBy: staffStamp(), updatedAt: nowStr() });
+      logAudit(p, `Added labor/delivery entry: ${st}`);
+      saveDB(); closeModal(); renderMidwifeTab(); toast('Labor/delivery entry saved.');
+    }
+
+    function openAddOrder(pid) {
+      openModal(`<h3 class="text-lg font-bold text-burgundy-dark mb-3">Add Doctor's Order</h3>
+        <form onsubmit="saveOrder(event,'${pid}')" class="space-y-3 text-sm">
+          <div><label class="block text-xs font-semibold mb-1">Doctor's Name</label><input id="doDoc" required placeholder="Dr. ..." class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div><label class="block text-xs font-semibold mb-1">Order Details</label><textarea id="doText" rows="3" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]"></textarea></div>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button><button class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Save Order</button></div>
+        </form>`);
+    }
+    function saveOrder(e, pid) {
+      e.preventDefault();
+      const p = db.patients.find(x => x.id === pid);
+      const doc = document.getElementById('doDoc').value;
+      p.doctorsOrders.unshift({ date: nowStr(), doctor: doc, order: document.getElementById('doText').value, status: 'Pending', updatedBy: staffStamp(), updatedAt: nowStr() });
+      logAudit(p, `Added doctor's order from ${doc}`);
+      saveDB(); closeModal(); renderMidwifeTab(); toast('Doctor\'s order added.');
+    }
+    function carryOutOrder(pid, idx) {
+      const p = db.patients.find(x => x.id === pid);
+      p.doctorsOrders[idx].status = 'Carried Out';
+      p.doctorsOrders[idx].updatedBy = staffStamp();
+      p.doctorsOrders[idx].updatedAt = nowStr();
+      logAudit(p, `Marked doctor's order as Carried Out`);
+      saveDB(); renderMidwifeTab(); toast('Order marked Carried Out.');
+    }
+
+    function openAddMed(pid) {
+      openModal(`<h3 class="text-lg font-bold text-burgundy-dark mb-3">Log Medication Given</h3>
+        <form onsubmit="saveMed(event,'${pid}')" class="space-y-3 text-sm">
+          <div><label class="block text-xs font-semibold mb-1">Medication Name</label><input id="mName" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold mb-1">Dosage</label><input id="mDose" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">Route</label><input id="mRoute" required placeholder="PO / IV / IM" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div><label class="block text-xs font-semibold mb-1">Notes</label><input id="mNotes" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button><button class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Save</button></div>
+        </form>`);
+    }
+    function saveMed(e, pid) {
+      e.preventDefault();
+      const p = db.patients.find(x => x.id === pid);
+      const nm = document.getElementById('mName').value;
+      const ds = document.getElementById('mDose').value;
+      p.medications.unshift({ time: nowStr(), name: nm, dose: ds, route: document.getElementById('mRoute').value, notes: document.getElementById('mNotes').value, updatedBy: staffStamp() });
+      logAudit(p, `Logged medication: ${nm} ${ds}`);
+      saveDB(); closeModal(); renderMidwifeTab(); toast('Medication logged.');
+    }
+
+    function openAddVitals(pid) {
+      openModal(`<h3 class="text-lg font-bold text-burgundy-dark mb-3">Log Vital Signs Rotation</h3>
+        <form onsubmit="saveVitals(event,'${pid}')" class="space-y-3 text-sm">
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="block text-xs font-semibold mb-1">BP</label><input id="vBp" required class="w-full px-2 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">PR</label><input id="vPr" required class="w-full px-2 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">RR</label><input id="vRr" required class="w-full px-2 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold mb-1">Temp</label><input id="vTemp" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+            <div><label class="block text-xs font-semibold mb-1">FHT</label><input id="vFht" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          </div>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button><button class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Log Vitals</button></div>
+        </form>`);
+    }
+    function saveVitals(e, pid) {
+      e.preventDefault();
+      const p = db.patients.find(x => x.id === pid);
+      const bp = document.getElementById('vBp').value;
+      const tmp = document.getElementById('vTemp').value;
+      p.vitalsRotation.unshift({ time: nowStr(), shift: currentUser.shift, bp, pr: document.getElementById('vPr').value, rr: document.getElementById('vRr').value, temp: tmp, fht: document.getElementById('vFht').value || '-', updatedBy: staffStamp() });
+      logAudit(p, `Logged vital signs (${bp}, ${tmp})`);
+      saveDB(); closeModal(); renderMidwifeTab(); toast('Vital signs logged.');
+    }
+
+    function openAddPP(pid) {
+      openModal(`<h3 class="text-lg font-bold text-burgundy-dark mb-3">Postpartum &amp; Newborn Care Entry</h3>
+        <form onsubmit="savePP(event,'${pid}')" class="space-y-3 text-sm">
+          <div><label class="block text-xs font-semibold mb-1">Category</label><select id="ppType" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]"><option>Postpartum Mother Care</option><option>Newborn Care (EINC)</option></select></div>
+          <div><label class="block text-xs font-semibold mb-1">Details</label><textarea id="ppDet" rows="3" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]"></textarea></div>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button><button class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Save</button></div>
+        </form>`);
+    }
+    function savePP(e, pid) {
+      e.preventDefault();
+      const p = db.patients.find(x => x.id === pid);
+      const tp = document.getElementById('ppType').value;
+      p.postpartumNewborn.unshift({ date: nowStr(), type: tp, details: document.getElementById('ppDet').value, updatedBy: staffStamp() });
+      logAudit(p, `Added ${tp} entry`);
+      saveDB(); closeModal(); renderMidwifeTab(); toast('Record saved.');
+    }
+
+    function openAddReminder(pid) {
+      openModal(`<h3 class="text-lg font-bold text-burgundy-dark mb-3">Add Follow-Up Checkup Reminder</h3>
+        <form onsubmit="saveReminder(event,'${pid}')" class="space-y-3 text-sm">
+          <div><label class="block text-xs font-semibold mb-1">Date</label><input id="rDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div><label class="block text-xs font-semibold mb-1">Purpose</label><input id="rPurp" required placeholder="e.g., 36-wk checkup" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button><button class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Save Reminder</button></div>
+        </form>`);
+    }
+    function saveReminder(e, pid) {
+      e.preventDefault();
+      const p = db.patients.find(x => x.id === pid);
+      const dt = document.getElementById('rDate').value;
+      p.reminders.push({ date: dt, purpose: document.getElementById('rPurp').value, status: 'Upcoming', updatedBy: staffStamp() });
+      logAudit(p, `Added follow-up reminder for ${dt}`);
+      saveDB(); closeModal(); renderMidwifeTab(); toast('Reminder saved.');
+    }
+
+    /* ---- TAB 2: MOTHER MESSAGES ---- */
+    function renderMessagesTab(c) {
+      if (!selectedChatPatientId && db.patients.length) {
+        selectedChatPatientId = db.patients[0].id;
+      }
+      db.messages.forEach(m => {
+        if (m.patientId === selectedChatPatientId && m.senderRole === 'mother') {
+          m.readByMidwife = true;
+        }
+      });
+      saveDB();
+      updateUnreadBadge();
+
+      const activePatient = db.patients.find(p => p.id === selectedChatPatientId);
+      const thread = db.messages.filter(m => m.patientId === selectedChatPatientId);
+
+      c.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white border border-blush rounded-2xl p-4 shadow-sm space-y-2">
+            <h3 class="text-sm font-bold text-burgundy-dark uppercase">Mother Threads</h3>
+            ${db.patients.map(p => {
+              const unread = db.messages.filter(m => m.patientId === p.id && m.senderRole === 'mother' && !m.readByMidwife).length;
+              const isAct = p.id === selectedChatPatientId;
+              return `
+                <button onclick="selectedChatPatientId='${p.id}'; renderMidwifeTab();"
+                  class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition ${isAct ? 'bg-burgundy text-white' : 'bg-blush/60 text-burgundy-dark hover:bg-blush'}">
+                  <div>
+                    <div class="font-bold text-sm">#${esc(p.patientNo)} ${esc(p.name)}</div>
+                    <div class="text-[11px] opacity-80">${esc(p.gravidaPara)}</div>
+                  </div>
+                  ${unread ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold">${unread}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="md:col-span-2 bg-white border border-blush rounded-2xl p-5 shadow-sm flex flex-col">
+            <h3 class="text-base font-bold text-burgundy-dark mb-1">
+              Chat with ${activePatient ? `#${esc(activePatient.patientNo)} ${esc(activePatient.name)}` : 'Patient'}
+            </h3>
+            <p class="text-xs text-[#6F5B62] mb-3">Replies are stamped with your name, PRC license, shift duty, and logged to the patient's Audit Log.</p>
+            <div class="flex-1 min-h-[240px] max-h-80 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-[#FAF5F7] border border-blush mb-3">
+              ${thread.length ? thread.map(m => `
+                <div class="flex ${m.senderRole === 'midwife' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm ${m.senderRole === 'midwife' ? 'bg-burgundy text-white' : 'bg-white border border-blush text-[#2A1E22]'}">
+                    <div>${esc(m.text)}</div>
+                    <div class="text-[10px] mt-1 opacity-80">
+                      ${m.senderRole === 'midwife'
+                        ? `${esc(m.senderName)} (PRC: ${esc(m.prc || '-')}) • ${esc(m.shift || '')} • ${esc(m.time)}`
+                        : `${esc(m.senderName)} • ${esc(m.time)}`}
+                    </div>
+                  </div>
+                </div>
+              `).join('') : `<p class="text-xs text-center text-[#6F5B62] py-8">No messages in this thread yet.</p>`}
+            </div>
+            <form onsubmit="sendMidwifeReply(event)" class="flex gap-2">
+              <input id="midwifeReplyInput" required placeholder="Type your reply..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#DFC4CD] text-sm" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark">Reply</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendMidwifeReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('midwifeReplyInput');
+      const text = input.value.trim();
+      if (!text || !selectedChatPatientId) return;
+      db.messages.push({
+        id: 'msg-' + Date.now(),
+        patientId: selectedChatPatientId,
+        senderRole: 'midwife',
+        senderName: currentUser.name,
+        prc: currentUser.prc,
+        shift: currentUser.shift,
+        text,
+        time: nowStr(),
+        readByMidwife: true
+      });
+      const p = db.patients.find(x => x.id === selectedChatPatientId);
+      if (p) logAudit(p, `Replied to mother chat message`);
+      saveDB();
+      input.value = '';
+      renderMidwifeTab();
+      toast('Reply sent & logged to audit trail.');
+    }
+
+    /* ---- TAB 3: HEALTH TEACHINGS & SUPPLEMENT NOTIFICATIONS ---- */
+    function setNotifFilter(f) {
+      notifFilter = f;
+      renderMidwifeTab();
+    }
+
+    function markNotificationRead(nid) {
+      const n = (db.notifications || []).find(x => x.id === nid);
+      if (n) {
+        n.read = true;
+        saveDB();
+        renderMidwifeTab();
+      }
+    }
+
+    function markAllNotificationsRead() {
+      (db.notifications || []).forEach(n => { n.read = true; });
+      saveDB();
+      renderMidwifeTab();
+      toast('All notifications marked as read.');
+    }
+
+    function openAddTeachingModal() {
+      openModal(`
+        <h3 class="text-lg font-bold text-burgundy-dark mb-3">Publish New Health Teaching</h3>
+        <form onsubmit="saveHealthTeaching(event)" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-burgundy-dark mb-1">Teaching Title *</label>
+            <input id="htTitle" required placeholder="e.g., Hydration Tips for Third Trimester" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-dark mb-1">Category *</label>
+              <select id="htCategory" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]">
+                <option value="Nutrition">Nutrition</option>
+                <option value="Danger Signs">Danger Signs</option>
+                <option value="Prenatal Care">Prenatal Care</option>
+                <option value="Newborn Care">Newborn Care</option>
+                <option value="Postpartum Care">Postpartum Care</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-burgundy-dark mb-1">Target Trimester / Group *</label>
+              <select id="htTarget" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]">
+                <option value="All Trimesters">All Trimesters</option>
+                <option value="First Trimester">First Trimester</option>
+                <option value="Second Trimester">Second Trimester</option>
+                <option value="Third Trimester">Third Trimester</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-burgundy-dark mb-1">Teaching Details *</label>
+            <textarea id="htDetails" rows="4" required placeholder="Write clear, mother-friendly guidance..." class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush text-burgundy-dark font-semibold">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Publish to Mother Portal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveHealthTeaching(e) {
+      e.preventDefault();
+      if (!Array.isArray(db.healthTeachings)) db.healthTeachings = [];
+      db.healthTeachings.unshift({
+        id: 'ht-' + Date.now(),
+        title: document.getElementById('htTitle').value.trim(),
+        category: document.getElementById('htCategory').value,
+        target: document.getElementById('htTarget').value,
+        details: document.getElementById('htDetails').value.trim(),
+        authorName: currentUser.name,
+        prc: currentUser.prc,
+        shift: currentUser.shift,
+        createdAt: nowStr()
+      });
+      saveDB();
+      closeModal();
+      renderMidwifeTab();
+      toast('Health teaching published to the Mother Portal!');
+    }
+
+    function renderTeachingsAndNotifsTab(c) {
+      const allNotifs = Array.isArray(db.notifications) ? db.notifications : [];
+      const shownNotifs = allNotifs.filter(n =>
+        notifFilter === 'unread' ? !n.read : notifFilter === 'read' ? n.read : true
+      );
+      const unreadCount = allNotifs.filter(n => !n.read).length;
+
+      c.innerHTML = `
+        <div class="space-y-5">
+          <!-- Supplement Intake Notifications Feed -->
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-burgundy-dark flex items-center gap-2">
+                  <span>🔔 Supplement &amp; Intake Notifications</span>
+                  ${unreadCount ? `<span class="px-2 py-0.5 rounded-full bg-red-600 text-white text-xs font-bold">${unreadCount} unread</span>` : ''}
+                </h3>
+                <p class="text-xs text-[#6F5B62]">Automatic alerts whenever a mother checks off her daily vitamin or supplement.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="setNotifFilter('all')" class="px-3 py-1 rounded-lg text-xs font-bold ${notifFilter==='all'?'bg-burgundy text-white':'bg-blush text-burgundy-dark'}">All</button>
+                <button onclick="setNotifFilter('unread')" class="px-3 py-1 rounded-lg text-xs font-bold ${notifFilter==='unread'?'bg-burgundy text-white':'bg-blush text-burgundy-dark'}">Unread</button>
+                <button onclick="setNotifFilter('read')" class="px-3 py-1 rounded-lg text-xs font-bold ${notifFilter==='read'?'bg-burgundy text-white':'bg-blush text-burgundy-dark'}">Read</button>
+                ${unreadCount ? `<button onclick="markAllNotificationsRead()" class="px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-semibold">Mark All Read</button>` : ''}
+              </div>
+            </div>
+
+            <div class="space-y-2.5 max-h-72 overflow-y-auto">
+              ${shownNotifs.length ? shownNotifs.map(n => `
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border ${n.read ? 'bg-[#FAF5F7] border-blush' : 'bg-amber-50 border-amber-300'}">
+                  <div class="text-sm">
+                    <div class="font-bold text-burgundy-dark">${esc(n.message)}</div>
+                    <div class="text-xs text-[#6F5B62] mt-0.5">
+                      Supplement: <strong>${esc(n.supName)}</strong> &nbsp;|&nbsp; Time: ${esc(n.time)}
+                    </div>
+                  </div>
+                  ${n.read
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-white border border-blush text-[#6F5B62] text-xs font-semibold">Read</span>`
+                    : `<button onclick="markNotificationRead('${n.id}')" class="px-3 py-1 rounded-lg bg-burgundy text-white text-xs font-semibold">Mark as Read</button>`}
+                </div>
+              `).join('') : `<p class="text-sm text-[#6F5B62] py-4 text-center">No notifications in this view yet. Log in as Mother #0001 and check a vitamin box to trigger an alert.</p>`}
+            </div>
+          </div>
+
+          <!-- Midwife-Authored Health Teachings Manager -->
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg font-bold text-burgundy-dark">Health Teachings Library (Visible to Mothers)</h3>
+                <p class="text-xs text-[#6F5B62]">Any active midwife on duty can publish teachings stamped with their PRC license and shift.</p>
+              </div>
+              <button onclick="openAddTeachingModal()" class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark">
+                + Publish Health Teaching
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${(db.healthTeachings || []).map(ht => `
+                <div class="p-4 rounded-xl bg-[#FAF5F7] border border-blush text-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-bold text-burgundy-dark text-base">${esc(ht.title)}</div>
+                    <div class="flex gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full bg-blush text-burgundy text-xs font-bold">${esc(ht.category)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white border border-blush text-[#6F5B62] text-xs font-semibold">${esc(ht.target)}</span>
+                    </div>
+                  </div>
+                  <p class="mt-1.5 text-[#2A1E22]">${esc(ht.details)}</p>
+                  <div class="text-xs italic text-[#6F5B62] mt-2">
+                    Published by ${esc(ht.authorName)} (PRC: ${esc(ht.prc)}) &bull; Shift: ${esc(ht.shift)} &bull; ${esc(ht.createdAt)}
+                  </div>
+                </div>
+              `).join('') || `<p class="text-sm text-[#6F5B62]">No health teachings published yet.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---- TAB 4: TURNOVER / HANDOVER ---- */
+    function renderTurnoverTab(c) {
+      const opts = db.users.filter(u => u.role === 'midwife' && u.status === 'Active')
+        .map(u => `<option value="${esc(u.name)} (PRC: ${esc(u.prc)})">${esc(u.name)}</option>`).join('');
+      c.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm no-print">
+            <h3 class="text-lg font-bold text-burgundy-dark mb-3">Create End-of-Shift Patient Turnover / Handover</h3>
+            <form onsubmit="saveTurnover(event)" class="space-y-3 text-sm">
+              <div><label class="block text-xs font-semibold mb-1">Incoming Midwife</label><select id="tIncoming" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]">${opts}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">Turnover Summary (active patients, pending doctor's orders, vitals due)</label>
+                <textarea id="tNotes" rows="3" required placeholder="Summarize patients being handed over..." class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]"></textarea></div>
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold">Record Shift Turnover</button>
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-blush text-burgundy-dark font-semibold">Print Handover Summary</button>
+              </div>
+            </form>
+          </div>
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm print-card">
+            <h3 class="text-lg font-bold text-burgundy-dark mb-3">Shift Turnover History</h3>
+            ${db.turnovers.map(t => `
+              <div class="py-3 border-b border-blush text-sm">
+                <strong>${esc(t.date)}</strong> — ${esc(t.shiftFrom)}<br/>
+                <span class="text-xs text-[#6F5B62]"><strong>Outgoing:</strong> ${esc(t.outgoing)} &rarr; <strong>Incoming:</strong> ${esc(t.incoming)}</span>
+                <p class="mt-1">${esc(t.summary)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function saveTurnover(e) {
+      e.preventDefault();
+      db.turnovers.unshift({
+        id: 't-' + Date.now(), date: nowStr(), shiftFrom: currentUser.shift,
+        outgoing: staffStamp(), incoming: document.getElementById('tIncoming').value,
+        summary: document.getElementById('tNotes').value
+      });
+      saveDB(); renderMidwifeTab(); toast('Shift turnover recorded.');
+    }
+
+    /* ---- TAB 5: FOLLOW-UP REMINDERS ---- */
+    function renderRemindersTab(c) {
+      const rows = [];
+      db.patients.forEach(p => p.reminders.forEach(r => rows.push({ p, r })));
+      c.innerHTML = `
+        <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+          <h3 class="text-lg font-bold text-burgundy-dark mb-3">All Facility Follow-Up Checkup Reminders</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse">
+              <thead><tr class="bg-blush text-burgundy-dark text-xs uppercase text-left">
+                <th class="p-2.5">Date</th><th class="p-2.5">Patient</th><th class="p-2.5">Purpose</th><th class="p-2.5">Status</th><th class="p-2.5">Added By</th>
+              </tr></thead>
+              <tbody>
+                ${rows.map(({ p, r }) => `
+                  <tr class="border-b border-blush">
+                    <td class="p-2.5 font-bold text-burgundy">${esc(r.date)}</td>
+                    <td class="p-2.5">#${esc(p.patientNo)} ${esc(p.name)}</td>
+                    <td class="p-2.5">${esc(r.purpose)}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${esc(r.status)}</span></td>
+                    <td class="p-2.5 text-xs text-[#6F5B62]">${esc(r.updatedBy)}</td>
+                  </tr>
+                `).join('') || `<tr><td colspan="5" class="p-4 text-[#6F5B62]">No reminders scheduled.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ---- TAB 6: STAFF & ADMIN ---- */
+    function renderStaffTab(c) {
+      const staff = db.users.filter(u => u.role === 'midwife');
+      const isAdmin = currentUser.isAdmin;
+      c.innerHTML = `
+        <div class="space-y-5">
+          ${isAdmin ? `
+            <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+              <h3 class="text-lg font-bold text-burgundy-dark mb-1">Invite New Midwife (Facility Admin Only)</h3>
+              <p class="text-xs text-[#6F5B62] mb-3">Generate a legitimate single-use invite code so a midwife can register with her PRC license.</p>
+              <div class="flex flex-wrap gap-2">
+                <input id="invEmail" type="email" placeholder="midwife@facility.local" class="flex-1 sm:max-w-xs px-3 py-2 rounded-xl border border-[#DFC4CD] text-sm" />
+                <button onclick="createInvite()" class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold text-sm hover-bg-burgundy-dark">Generate Invite Code</button>
+              </div>
+              <div class="mt-3 space-y-1 text-xs">
+                ${db.invites.map(i => `
+                  <div class="flex items-center gap-2">
+                    <code class="px-2 py-0.5 rounded bg-blush text-burgundy font-bold">${esc(i.code)}</code>
+                    <span>${esc(i.email || 'Any invited email')}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${i.used ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}">${i.used ? 'Used' : 'Available'}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : `<div class="bg-blush border border-blush rounded-2xl p-4 text-sm text-burgundy-dark">Only the <strong>Facility Administrator</strong> can invite midwives, mark staff as resigned/transferred, or transfer the Admin role.</div>`}
+
+          <div class="bg-white border border-blush rounded-2xl p-5 shadow-sm">
+            <h3 class="text-lg font-bold text-burgundy-dark mb-3">Midwife Staff Directory</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead><tr class="bg-blush text-burgundy-dark text-xs uppercase text-left">
+                  <th class="p-2.5">Name &amp; Role</th><th class="p-2.5">PRC License</th><th class="p-2.5">Status</th><th class="p-2.5 text-right">Actions</th>
+                </tr></thead>
+                <tbody>
+                  ${staff.map(u => `
+                    <tr class="border-b border-blush">
+                      <td class="p-2.5">
+                        <div class="font-bold">${esc(u.name)}</div>
+                        <div class="text-xs text-[#6F5B62]">${esc(u.email)}</div>
+                        ${u.isAdmin ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-burgundy text-white text-[10px] font-bold">Facility Admin</span>` : ''}
+                      </td>
+                      <td class="p-2.5 text-xs">${esc(u.prc)}<br/><span class="text-[#6F5B62]">Exp: ${esc(u.prcExp)}</span></td>
+                      <td class="p-2.5 text-xs">
+                        <span class="px-2 py-0.5 rounded-full font-bold ${u.status==='Active'?'bg-emerald-100 text-emerald-800':'bg-red-100 text-red-800'}">${esc(u.status)}</span>
+                        ${u.statusDate ? `<div class="mt-0.5">Effective: ${esc(u.statusDate)}</div>` : ''}
+                        ${u.statusRemarks ? `<div class="text-[#6F5B62]">${esc(u.statusRemarks)}</div>` : ''}
+                      </td>
+                      <td class="p-2.5 text-right space-x-1">
+                        ${isAdmin && u.status === 'Active' && u.id !== currentUser.id ? `
+                          <button onclick="openResignModal('${u.id}')" class="px-2.5 py-1 rounded-lg bg-red-700 text-white text-xs font-semibold">Resigned / Transferred</button>
+                          <button onclick="openTransferAdminModal('${u.id}')" class="px-2.5 py-1 rounded-lg bg-blush text-burgundy-dark text-xs font-semibold">Transfer Admin</button>
+                        ` : `<span class="text-xs text-[#6F5B62]">—</span>`}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createInvite() {
+      const email = document.getElementById('invEmail').value.trim();
+      const code = 'MC-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      db.invites.unshift({ code, email, createdBy: currentUser.name, createdAt: nowStr(), used: false });
+      saveDB();
+      renderMidwifeTab();
+      toast(`Invite code ${code} generated!`);
+    }
+
+    function openResignModal(uid) {
+      const u = db.users.find(x => x.id === uid);
+      openModal(`
+        <h3 class="text-lg font-bold text-burgundy-dark mb-1">Update Staff Status: ${esc(u.name)}</h3>
+        <p class="text-xs text-[#6F5B62] mb-3">Login access is revoked immediately while her name and PRC license remain permanently on all historical records.</p>
+        <form onsubmit="saveResign(event,'${uid}')" class="space-y-3 text-sm">
+          <div><label class="block text-xs font-semibold mb-1">Status</label>
+            <select id="rsStatus" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]">
+              <option value="Resigned">Resigned</option>
+              <option value="Transferred to another facility">Transferred to another facility</option>
+            </select>
+          </div>
+          <div><label class="block text-xs font-semibold mb-1">Effective Date *</label><input id="rsDate" type="date" required value="${todayISO()}" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div><label class="block text-xs font-semibold mb-1">Remarks</label><input id="rsRem" placeholder="Optional remarks" class="w-full px-3 py-2 rounded-xl border border-[#DFC4CD]" /></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-red-700 text-white font-semibold">Confirm Status Update</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveResign(e, uid) {
+      e.preventDefault();
+      const u = db.users.find(x => x.id === uid);
+      u.status = document.getElementById('rsStatus').value;
+      u.statusDate = document.getElementById('rsDate').value;
+      u.statusRemarks = document.getElementById('rsRem').value;
+      saveDB(); closeModal(); renderMidwifeTab();
+      toast(`${u.name} marked as ${u.status}.`);
+    }
+
+    function openTransferAdminModal(uid) {
+      const target = db.users.find(x => x.id === uid);
+      openModal(`
+        <h3 class="text-lg font-bold text-burgundy-dark mb-2">Transfer Facility Admin Role?</h3>
+        <p class="text-sm text-[#6F5B62] mb-4">You are transferring Facility Administrator privileges to <strong>${esc(target.name)}</strong>. Your account will become a regular active Midwife immediately.</p>
+        <div class="flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blush font-semibold text-sm">Cancel</button>
+          <button onclick="confirmTransferAdmin('${uid}')" class="px-4 py-2 rounded-xl bg-burgundy text-white font-semibold text-sm">Confirm Transfer</button>
+        </div>
+      `);
+    }
+
+    function confirmTransferAdmin(uid) {
+      const target = db.users.find(x => x.id === uid);
+      currentUser.isAdmin = false;
+      target.isAdmin = true;
+      saveDB(); closeModal();
+      toast(`Admin role transferred to ${target.name}.`);
+      renderApp();
+    }
+
+    // Boot application
+    renderApp();
+  </script>
+</body>
+</html>
